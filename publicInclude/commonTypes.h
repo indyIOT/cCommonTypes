@@ -322,25 +322,41 @@ typedef struct
  * @param address The address to read from.
  * @param length The number of bytes to read.
  * @param buffer Pointer to a buffer to store the read data.
- * @returns ERROR_NONE if successful, or a uint16_t if it failed.
+ * @param amountRead Pointer to store the count of bytes read.
+ * @returns ERROR_NONE if successful, or a Error code if it failed.
  */
-typedef uint16_t (*readMemoryFunctionPtr_t)( uint32_t const address,
+typedef sErrorCompact_t (*readMemoryFunctionPtr_t)( uint32_t const address,
                                              uint8_t * const buffer,
-                                             size_t const length );
+                                             size_t const length,
+                                             size_t * const amountRead );
 /**
  * @brief Generic Write Memory function, Given an address and a size,
  * this function will write information to that address and return
  * an error code if it failed.
  * @param address The start address to write too.
  * @param length The number of bytes to write.
+ * @param amountWritten Pointer to a show how many bytes were written.
  * @param buffer Pointer to a buffer containing the data to write.
  * @param Whether or not a readback should be done to verify.
- * @returns ERROR_NONE if successful, or a uint16_t if it failed.
+ * @returns ERROR_NONE if successful, or a Error code if it failed.
  */
-typedef uint16_t (*writeMemoryFunctionPtr_t)( uint32_t const address, 
+typedef sErrorCompact_t (*writeMemoryFunctionPtr_t)( uint32_t const address, 
                                               uint8_t * const buffer,
                                               size_t const lengthSizeBytes,
                                               bool const verifyWrite );
+                                              /**
+ * @brief Generic erase Memory function, Given an address and a size,
+ * this function will erasse all data at that location
+ * @param address The start address to write too.
+ * @param lengthSizeBytes The number of bytes to write.
+ * @param verifyClear or not a readback should be done to verify.
+ * @returns ERROR_NONE if successful, or a Error code if it failed.
+ */
+
+typedef sErrorCompact_t (*memClearFunctionPtr_t)( uint32_t const address, 
+                                           uint8_t const emptyByteContents,
+                                           size_t const lengthSizeBytes,
+                                           bool const verifyClear );
 #endif // SCOMMON_MEMORY_FUNCTIONS
 
  
